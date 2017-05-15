@@ -42,38 +42,38 @@ Assuming there are two local disks mounted at /xrdcache1 and /xrdcache2, and the
 
 The following example `/etc/xrootd/xrootd-clustered.cfg` setup a simple xrootd proxy cache with this plugin:
 
-`
-all.export   /atlas/rucio r/o
-all.export   /root:/
-all.export   /xroot:/
+`all.export   /atlas/rucio r/o`
+`all.export   /root:/`
+`all.export   /xroot:/`
 
-xrootd.async maxtot 16384 limit 32
-all.adminpath /var/spool/xrootd
-all.pidpath /var/run/xrootd
+`xrootd.async maxtot 16384 limit 32`
+`all.adminpath /var/spool/xrootd`
+`all.pidpath /var/run/xrootd`
 
-oss.localroot  /xrd/namespace
-oss.space meta /xrd/xrdcinfos
-oss.space data /xrdcache1
-oss.space data /xrdcache2
-oss.path /atlas/rucio r/w
+`oss.localroot  /xrd/namespace`
+`oss.space meta /xrd/xrdcinfos`
+`oss.space data /xrdcache1`
+`oss.space data /xrdcache2`
+`oss.path /atlas/rucio r/w`
 
-\# pfc.ram is the total amount of RAM xrootd can use 
-pfc.ram 64g
-\# pfc.diskuage low-water-mark high-water-mark are total space of /xrdcache1 and /xrdcache2
-pfc.diskusage 4400g 5200g
+`\# pfc.ram is the total amount of RAM xrootd can use` 
+`pfc.ram 64g`
+`\# pfc.diskuage low-water-mark high-water-mark are total space of /xrdcache1 and /xrdcache2`
+`pfc.diskusage 4400g 5200g`
 
-pfc.spaces data meta
-pfc.blocksize 1M
-pfc.prefetch 0
-pfc.trace info
+`pfc.spaces data meta`
+`pfc.blocksize 1M`
+`pfc.prefetch 0`
+`pfc.trace info`
 
-ofs.osslib  /usr/lib64/libXrdPss.so
+`ofs.osslib  /usr/lib64/libXrdPss.so`
 
-pss.origin = dcdoor11.usatlas.bnl.gov:1094
-pss.cachelib /usr/lib64/libXrdFileCache.so
-pss.config streams 512
-pss.trace debug
+`\# dcdoor11 @ BNL is the default data source if FAX gLFN is used`
+`pss.origin = dcdoor11.usatlas.bnl.gov:1094`
+`pss.cachelib /usr/lib64/libXrdFileCache.so`
+`pss.config streams 512`
+`pss.trace debug`
 
-pss.namelib -lfncache /path/to/XrdOucName2NamePfn2RucioLfn.so 
-`
+`pss.namelib -lfncache /path/to/XrdOucName2NamePfn2RucioLfn.so`
+
 
