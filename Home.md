@@ -57,9 +57,9 @@ oss.space data /xrdcache1
 oss.space data /xrdcache2
 oss.path /atlas/rucio r/w
 
-# pfc.ram is the total amount of RAM xrootd can use 
+\# pfc.ram is the total amount of RAM xrootd can use 
 pfc.ram 64g
-# pfc.diskuage low-water-mark high-water-mark are total space of /xrdcache1 and /xrdcache2
+\# pfc.diskuage low-water-mark high-water-mark are total space of /xrdcache1 and /xrdcache2
 pfc.diskusage 4400g 5200g
 
 pfc.spaces data meta
