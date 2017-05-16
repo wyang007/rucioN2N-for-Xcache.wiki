@@ -27,7 +27,7 @@ The source code has been tested to compile with Xrootd 4.6.0 and above. It is on
 
 ### Pre-requisites
 
-This plugin depends on feature available in Xrootd release 4.7 and above. To run a Xrootd proxy cache, choose a decent machine with adequate CPU, memory, network, and local disks for your need (network and local disks are the main things to consider). Make the above plugin .so available on the machine, and install the following rpms:
+This plugin depends on features available in Xrootd release 4.7 and above. To run a Xrootd proxy cache, choose a decent machine with adequate CPU, memory, network, and local disks for your need (network and local disks are the main things to consider). Make the above plugin .so is available on the machine. Then install the following rpms:
 
 `xrootd`
 `xrootd-libs`
