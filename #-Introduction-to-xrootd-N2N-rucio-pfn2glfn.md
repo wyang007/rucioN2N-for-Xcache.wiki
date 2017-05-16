@@ -1,5 +1,3 @@
-# xrootd-N2N-rucio-pfn2glfn
-
 ## What is this plugin
 
 xrootd-N2N-rucio-pfn2glfn is a xrootd plugin module that will identify multiple copies of a distributed file based on ATLAS RUCIO data management system. It allows xrootd to use one cache entry for all of them. For example, the following files are considered to be the same:
