@@ -20,7 +20,7 @@ The source code has been tested to compile with Xrootd 4.6.0 and above. It is on
 
 * Make sure xrootd-devel rpm (4.6.0 and above) is installed (refers to the [xrootd.org](http://www.xrootd.org/dload.html) web page).
 * Download the the source tar ball from github and expand it.
-* Type `make`. This will create XrdOucName2NamePfn2RucioLfn.so. 
+* Type `make`. This will create the plugin `XrdOucName2NamePfn2RucioLfn.so`. 
 
 ## A simple example with the Xrootd proxy cache
 
