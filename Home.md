@@ -4,9 +4,9 @@
 
 xrootd-N2N-rucio-pfn2glfn is a xrootd plugin module that will identify the following files as the same file based on ATLAS RUCIO data management system. It allows xrootd cache to use one cache entry for all of them. For example, the following files are considered to be the same:
 
-`/disney/rucio/scope/fa/6b/file`
-`root://proxy.slac.stanford.edu//legoland/rucio/scope/fa/6b/file`
-`/atlas/rucio/scope:file`
+    /disney/rucio/scope/fa/6b/file
+    root://proxy.slac.stanford.edu//legoland/rucio/scope/fa/6b/file
+    /atlas/rucio/scope:file
 
 The plugin will return to the xrootd cache the following file name for cache:
 
@@ -33,8 +33,8 @@ This plugin depends on feature available in Xrootd release 4.7 and above. To run
 
 The proxy cache will likely work much better with TCMalloc. One RHEL6 x86_64 platform, after installing TCMalloc, one can enable xrootd to use it by setting the following in `/etc/sysconfig/xrootd`
 
-`export LD_PRELOAD=/path/to/libtcmalloc.so`
-`export TCMALLOC_RELEASE_RATE=10`
+    export LD_PRELOAD=/path/to/libtcmalloc.so
+    export TCMALLOC_RELEASE_RATE=10
 
 ### Configure a xrootd proxy cache with the plugin
 
@@ -42,38 +42,38 @@ Assuming there are two local disks mounted at /xrdcache1 and /xrdcache2, and the
 
 The following example `/etc/xrootd/xrootd-clustered.cfg` setup a simple xrootd proxy cache with this plugin:
 
-`all.export   /atlas/rucio r/o`
-`all.export   /root:/`
-`all.export   /xroot:/`
+    all.export   /atlas/rucio r/o
+    all.export   /root:/
+    all.export   /xroot:/
 
-`xrootd.async maxtot 16384 limit 32`
-`all.adminpath /var/spool/xrootd`
-`all.pidpath /var/run/xrootd`
+    xrootd.async maxtot 16384 limit 32
+    all.adminpath /var/spool/xrootd
+    all.pidpath /var/run/xrootd
 
-`oss.localroot  /xrd/namespace`
-`oss.space meta /xrd/xrdcinfos`
-`oss.space data /xrdcache1`
-`oss.space data /xrdcache2`
-`oss.path /atlas/rucio r/w`
+    oss.localroot  /xrd/namespace
+    oss.space meta /xrd/xrdcinfos
+    oss.space data /xrdcache1
+    oss.space data /xrdcache2
+    oss.path /atlas/rucio r/w
 
-`\# pfc.ram is the total amount of RAM xrootd can use` 
-`pfc.ram 64g`
-`\# pfc.diskuage low-water-mark high-water-mark are total space of /xrdcache1 and /xrdcache2`
-`pfc.diskusage 4400g 5200g`
+    # pfc.ram is the total amount of RAM xrootd can use 
+    pfc.ram 64g
+    # pfc.diskuage low-water-mark high-water-mark are total space of /xrdcache1 and /xrdcache2
+    pfc.diskusage 4400g 5200g
 
-`pfc.spaces data meta`
-`pfc.blocksize 1M`
-`pfc.prefetch 0`
-`pfc.trace info`
+    pfc.spaces data meta
+    pfc.blocksize 1M
+    pfc.prefetch 0
+    pfc.trace info
 
-`ofs.osslib  /usr/lib64/libXrdPss.so`
+    ofs.osslib  /usr/lib64/libXrdPss.so
 
-`\# dcdoor11 @ BNL is the default data source if FAX gLFN is used`
-`pss.origin = dcdoor11.usatlas.bnl.gov:1094`
-`pss.cachelib /usr/lib64/libXrdFileCache.so`
-`pss.config streams 512`
-`pss.trace debug`
+    # dcdoor11 @ BNL is the default data source if FAX gLFN is used
+    pss.origin = dcdoor11.usatlas.bnl.gov:1094
+    pss.cachelib /usr/lib64/libXrdFileCache.so
+    pss.config streams 512
+    pss.trace debug
 
-`pss.namelib -lfncache /path/to/XrdOucName2NamePfn2RucioLfn.so`
+    pss.namelib -lfncache /path/to/XrdOucName2NamePfn2RucioLfn.so
 
 
