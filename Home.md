@@ -38,6 +38,9 @@ The proxy cache will likely work much better with TCMalloc. One RHEL6 x86_64 pla
 
 ### Configure a xrootd proxy cache with the plugin
 
+Please refers to the [Xrootd Proxy Cache Configuration](http://www.xrootd.org/doc/dev47/pss_config.htm) page for 
+up-to-dated info. The following is only a simple example.
+
 Assuming there are two local disks mounted at /xrdcache1 and /xrdcache2, and there is a directory /xrd exists to host xrootd namespace, etc. info. All three directories should be writable by user "xrootd" (created by the rpms). 
 
 The following example `/etc/xrootd/xrootd-clustered.cfg` setup a simple xrootd proxy cache with this plugin:
