@@ -74,7 +74,7 @@ The following example `/etc/xrootd/xrootd-clustered.cfg` setup a simple xrootd p
 
     ofs.osslib  /usr/lib64/libXrdPss.so
 
-    # dcdoor11 @ BNL is the default data source if FAX gLFN is used
+    # set dcdoor11 @ BNL is the default data source for FAX gLFN.
     pss.origin = dcdoor11.usatlas.bnl.gov:1094
     pss.cachelib /usr/lib64/libXrdFileCache.so
     pss.config streams 512
