@@ -1,4 +1,4 @@
-# xrootd-N2N-rucio-pfn2glfn!
+# xrootd-N2N-rucio-pfn2glfn
 
 ## What is this plugin
 
@@ -76,4 +76,16 @@ The following example `/etc/xrootd/xrootd-clustered.cfg` setup a simple xrootd p
 
     pss.namelib -lfncache /path/to/XrdOucName2NamePfn2RucioLfn.so
 
+Once the config file is ready, user root can start the service with command `service xrootd start`.
 
+## Miscellaneous
+
+Add the following to `/etc/sysconfig/xrootd` (or equivalent on RHEL7) to debug this plugin behavior.
+
+`export XRDPOSIX_DEBUG=1`
+
+Xrootd proxy cache can use many threats and file descriptors. Make sure you allows these in `/etc/security/limits.d/somefile.conf`, something like the following:
+
+    * soft nofile 32768
+    * hard nofile 32768
+    * soft nproc   8192
