@@ -2,32 +2,34 @@
 
 ## What is this plugin
 
-xrootd-N2N-rucio-pfn2glfn is a xrootd plugin module that will identify the following files as the same file based on ATLAS RUCIO data management system. It allows xrootd cache to use one cache entry for all of them. For example, the following files are considered to be the same:
+xrootd-N2N-rucio-pfn2glfn is a xrootd plugin module that will identify multiple copies of a distributed file based on ATLAS RUCIO data management system. It allows xrootd to use one cache entry for all of them. For example, the following files are considered to be the same:
 
     /disney/rucio/scope/fa/6b/file
     root://bronco.stanford.edu//legoland/rucio/scope/fa/6b/file
     root://donkey.ucsd.edu//seaworld/rucio/scope/fa/6b/file
     /atlas/rucio/scope:file
 
-The plugin will return to the xrootd cache the following file name for cache:
+The plugin will return to the xrootd the following file name for caching:
 
 `/atlas/rucio/scope/fa/6b/file` 
 
 `fa` and `6b` come from command `echo -n scope:file | md5sum | cut -b1-4`
 
-## Compiling from the source
+## Compiling from the source code
 
-The source code has been tested to compile with Xrootd 4.6.0 and above. It is only supported on RHEL6 and RHEL7 x86_64 platform or equivalent. 
+The source code has been tested to compile with Xrootd 4.6.0 and above. It is supported on RHEL6 and RHEL7 x86_64 platform or equivalent. 
 
 * Make sure xrootd-devel rpm (4.6.0 and above) is installed (refers to the [xrootd.org](http://www.xrootd.org/dload.html) web page).
 * Download the the source tar ball from github and expand it.
 * Type `make`. This will create the plugin `XrdOucName2NamePfn2RucioLfn.so`. 
 
-## A simple example with the Xrootd proxy cache
+## A simple example of the Xrootd proxy cache
 
 ### Pre-requisites
 
-This plugin depends on features available in Xrootd release 4.7 and above. To run a Xrootd proxy cache, choose a decent machine with adequate CPU, memory, network, and local disks for your need (network and local disks are the main things to consider). Make the above plugin .so is available on the machine. Then install the following rpms:
+This plugin depends on features available in Xrootd release 4.7 and above. 
+
+To run a Xrootd proxy cache, choose a decent machine with adequate CPU, memory, network, and local disks for your need (network and local disks, especially the disk IOPS are the main things to consider). Make the above plugin .so available on the machine. Then install the following rpms:
 
 `xrootd`
 `xrootd-libs`
@@ -44,9 +46,9 @@ The proxy cache will likely work much better with TCMalloc. On RHEL6 x86_64 plat
 Please refers to the [Xrootd Proxy Cache Configuration](http://www.xrootd.org/doc/dev47/pss_config.htm) page for 
 up-to-dated info. The following is only a simple example.
 
-Assuming there are two local disks mounted at /xrdcache1 and /xrdcache2, and there is a directory /xrd exists to host xrootd namespace, etc. info. All three directories should be writable by user "xrootd" (created by the rpms). 
+Assuming there are two local disks mounted at /xrdcache1 and /xrdcache2, and directory /xrd/namespace and /xrd/xrdcinfos exist on the machine to host xrootd namespace, caching info, etc. All directories should be writable by user "xrootd" (created by the rpms). 
 
-The following example `/etc/xrootd/xrootd-clustered.cfg` setup a simple xrootd proxy cache with this plugin:
+The following example `/etc/xrootd/xrootd-clustered.cfg` setup a simple xrootd proxy cache, and use this plugin:
 
     all.export   /atlas/rucio r/o
     all.export   /root:/
@@ -82,17 +84,17 @@ The following example `/etc/xrootd/xrootd-clustered.cfg` setup a simple xrootd p
 
     pss.namelib -lfncache /path/to/XrdOucName2NamePfn2RucioLfn.so
 
-Once the config file is ready, user root can start the service with command:
+After creating the config file, user `root` can start the service with command:
 
 `service xrootd start`.
 
 ## Miscellaneous
 
-Add the following to `/etc/sysconfig/xrootd` (or equivalent on RHEL7) to debug this plugin behavior.
+Add the following to `/etc/sysconfig/xrootd` (or equivalent on RHEL7) to print out additional info in Xrootd log file.
 
 `export XRDPOSIX_DEBUG=1`
 
-Xrootd proxy cache can use many threats and file descriptors. Make sure you allows these in `/etc/security/limits.d/somefile.conf`, something like the following:
+Xrootd proxy cache can use many threats and file descriptors. Make sure you allow these in `/etc/security/limits.d/somefile.conf`, something like the following:
 
     * soft nofile 32768
     * hard nofile 32768
