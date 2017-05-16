@@ -10,7 +10,9 @@ xrootd-N2N-rucio-pfn2glfn is a xrootd plugin module that will identify the follo
 
 The plugin will return to the xrootd cache the following file name for cache:
 
-`/atlas/rucio/scope/fa/6b/file` (`fa` and `6b` come from command `echo -n scope:file | md5sum | cut -b1-4`)
+`/atlas/rucio/scope/fa/6b/file` 
+
+`fa` and `6b` come from command `echo -n scope:file | md5sum | cut -b1-4`
 
 ## Compiling from the source
 
