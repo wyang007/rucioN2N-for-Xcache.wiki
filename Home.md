@@ -65,7 +65,7 @@ The following example `/etc/xrootd/xrootd-clustered.cfg` setup a simple xrootd p
     # pfc.ram is the total amount of RAM xrootd can use 
     pfc.ram 64g
     # pfc.diskuage low-water-mark high-water-mark are total space of /xrdcache1 and /xrdcache2
-    pfc.diskusage 4400g 5200g
+    pfc.diskusage 8000g 9000g
 
     pfc.spaces data meta
     pfc.blocksize 1M
