@@ -34,7 +34,7 @@ This plugin depends on feature available in Xrootd release 4.7 and above. To run
 `xrootd-server`
 `xrootd-cient-libs`
 
-The proxy cache will likely work much better with TCMalloc. One RHEL6 x86_64 platform, after installing TCMalloc, one can enable xrootd to use it by setting the following in `/etc/sysconfig/xrootd`
+The proxy cache will likely work much better with TCMalloc. On RHEL6 x86_64 platform, after installing TCMalloc, one can enable Xrootd to use TCMalloc by setting the following in `/etc/sysconfig/xrootd`
 
     export LD_PRELOAD=/path/to/libtcmalloc.so
     export TCMALLOC_RELEASE_RATE=10
