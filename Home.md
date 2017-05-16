@@ -20,7 +20,7 @@ The source code has been tested to compile with Xrootd 4.6.0 and above. It is on
 * Download the the source tar ball from github and expand it.
 * Type `make`. This will create XrdOucName2NamePfn2RucioLfn.so. 
 
-## Simple example with xrootd proxy cache
+## A simple example with the Xrootd proxy cache
 
 ### Pre-requisites
 
@@ -36,7 +36,7 @@ The proxy cache will likely work much better with TCMalloc. One RHEL6 x86_64 pla
     export LD_PRELOAD=/path/to/libtcmalloc.so
     export TCMALLOC_RELEASE_RATE=10
 
-### Configure a xrootd proxy cache with the plugin
+### Configure a Xrootd proxy cache with the plugin
 
 Please refers to the [Xrootd Proxy Cache Configuration](http://www.xrootd.org/doc/dev47/pss_config.htm) page for 
 up-to-dated info. The following is only a simple example.
@@ -79,7 +79,9 @@ The following example `/etc/xrootd/xrootd-clustered.cfg` setup a simple xrootd p
 
     pss.namelib -lfncache /path/to/XrdOucName2NamePfn2RucioLfn.so
 
-Once the config file is ready, user root can start the service with command `service xrootd start`.
+Once the config file is ready, user root can start the service with command:
+
+`service xrootd start`.
 
 ## Miscellaneous
 
