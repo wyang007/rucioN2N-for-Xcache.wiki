@@ -13,6 +13,10 @@ The plugin will return to the xrootd the following file name for caching:
 
 `fa` and `6b` come from command `echo -n scope:file | md5sum | cut -b1-4`
 
+In the last case `/atlas/rucio/scope:file` which is a gLFN, the plugin will query the RUCIO server to get a metalink file of all possible file replicas (that supports the `root` protocol).
+
+The plugin also allows and cache non-RUCIO files.
+
 ## Compiling from the source code
 
 The source code has been tested to compile with Xrootd 4.6.0 and above. It is supported on RHEL6 and RHEL7 x86_64 platform or equivalent. 
@@ -33,11 +37,17 @@ To run a Xrootd proxy cache, choose a decent machine with adequate CPU, memory, 
 `xrootd-libs`
 `xrootd-server`
 `xrootd-cient-libs`
+`libssl`
+`libcurl`
 
 The proxy cache will likely work much better with TCMalloc. On RHEL6 x86_64 platform, after installing TCMalloc, one can enable Xrootd to use TCMalloc by setting the following in `/etc/sysconfig/xrootd`
 
     export LD_PRELOAD=/path/to/libtcmalloc.so
     export TCMALLOC_RELEASE_RATE=10
+
+Please also add the following to `/etc/sysconfig/xrootd` to enable xrootd to process metalink file.
+
+    export XRD_LOCALMETALINKFILE=1
 
 ### Configure a Xrootd proxy cache with the plugin
 
@@ -74,13 +84,12 @@ The following example `/etc/xrootd/xrootd-clustered.cfg` setup a simple xrootd p
 
     ofs.osslib  /usr/lib64/libXrdPss.so
 
-    # set dcdoor11 @ BNL is the default data source for FAX gLFN.
-    pss.origin = dcdoor11.usatlas.bnl.gov:1094
+    pss.origin localfile:1094
     pss.cachelib /usr/lib64/libXrdFileCache.so
     pss.config streams 512
     pss.trace debug
 
-    pss.namelib -lfncache /path/to/XrdOucName2NamePfn2RucioLfn.so
+    pss.namelib -lfncache -lfn2pfn /path/to/XrdOucName2NamePfn2RucioLfn.so
 
 After creating the config file, user `root` can start the service with command:
 
