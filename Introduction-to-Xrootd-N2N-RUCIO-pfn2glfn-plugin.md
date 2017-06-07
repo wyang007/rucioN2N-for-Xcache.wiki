@@ -13,9 +13,9 @@ The plugin will return to the xrootd the following file name for caching:
 
 `fa` and `6b` come from command `echo -n scope:file | md5sum | cut -b1-4`
 
-In the last case `/atlas/rucio/scope:file` which is a gLFN, the plugin will query the RUCIO server to get a metalink file of all possible file replicas (that supports the `root` protocol).
+In the last case `/atlas/rucio/scope:file` which is a gLFN, the plugin will query the RUCIO server to get a metalink file of all possible file replicas (that support the `root` protocol).
 
-The plugin also allows and cache non-RUCIO files.
+The plugin also allows and caches non-RUCIO files.
 
 ## Compiling from the source code
 
@@ -45,7 +45,7 @@ The proxy cache will likely work much better with TCMalloc. On RHEL6 x86_64 plat
     export LD_PRELOAD=/path/to/libtcmalloc.so
     export TCMALLOC_RELEASE_RATE=10
 
-Please also add the following to `/etc/sysconfig/xrootd` to enable xrootd to process metalink file.
+Please also add the following to `/etc/sysconfig/xrootd` so that xrootd will process metalink files.
 
     export XRD_LOCALMETALINKFILE=1
 
