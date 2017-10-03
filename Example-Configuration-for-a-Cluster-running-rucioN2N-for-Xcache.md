@@ -1,4 +1,4 @@
-The following is an example configuration file for a Xcache cluster running rucioN2N-for-Xcache plugin:
+The following is an example configuration file for a Xcache cluster using rucioN2N-for-Xcache plugin:
 
     # note the hostname in "$(redirector)" should be FQAN, not short format (hostname -f)
     set redirector = rdr.slac.stanford.edu
