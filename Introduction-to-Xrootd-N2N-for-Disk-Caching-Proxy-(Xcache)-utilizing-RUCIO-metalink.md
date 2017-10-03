@@ -28,7 +28,11 @@ The source code has been tested to compile with Xrootd 4.6.0 and above (note tha
 ## Build a rpm from source
 
 Refer to the above for requirement to build a rpm.
-Download tar ball from release 1.0 and run `rpmbuild -tb rucioN2N-for-Xcache-1.0.tar.gz`. The built rpm can be found at `$HOME/rpmbuild/RPMS/x86_64/xrootd-rucioN2N-for-Xcache-*.rpm`
+Download tar ball from release 1.0 and run command
+
+    rpmbuild -tb rucioN2N-for-Xcache-1.0.tar.gz`
+
+The built rpm can be found at `$HOME/rpmbuild/RPMS/x86_64/xrootd-rucioN2N-for-Xcache-*.rpm`
 
 ## A simple example of the Xrootd proxy cache
 
