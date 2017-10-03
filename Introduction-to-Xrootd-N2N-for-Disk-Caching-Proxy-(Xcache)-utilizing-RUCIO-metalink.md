@@ -59,6 +59,8 @@ Please also add the following to `/etc/sysconfig/xrootd` so that xrootd will pro
 
     export XRD_LOCALMETALINKFILE=1
 
+There is a Github wiki page with [an example of clustering Xcache with this N2N](https://github.com/wyang007/rucioN2N-for-Xcache/wiki/Example-Configuration-for-a-Cluster-running-rucioN2N-for-Xcache)
+
 ### Configure a Xrootd proxy cache with the plugin
 
 Please refers to the [Xrootd Proxy Cache Configuration](http://www.xrootd.org/doc/dev47/pss_config.htm) page for 
