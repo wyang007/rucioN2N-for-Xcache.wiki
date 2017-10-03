@@ -1,1 +1,7 @@
 Welcome to the rucioN2N-for-Xcache wiki!
+
+This is a Xrootd (seach Github for xrootd) Ouc Name2Name plugin module to effeciently cache LHC ATLAS data files managed by the experiment's Distrubite Data Management (DDM) system (RUCIO). 
+
+In RUCIO, multiply copies of one such file may be storaged in various locations. The file paths all end with .../scope/XX/XX/file. The plugin module will help determine identical files distributed at different locations to improve Xrootd cache (memory cache or proxy storage cache) efficiency. 
+
+When accessed via the ATLAS global Logical File Name (gLFN, which is equavalent to RUCIO DID), this plug-in will utilize the RUCIO's metalink capability to fetch the data from an optimal source.
