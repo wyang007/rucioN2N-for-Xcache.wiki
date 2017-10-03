@@ -1,6 +1,6 @@
 ## What is this plugin
 
-xrootd-N2N-DCP-for-RUCIO is a xrootd plugin module that will identify multiple copies of a distributed file based on ATLAS RUCIO data management system. It allows xrootd to use one cache entry for all of them. For example, the following files are considered to be the same:
+rucioN2N-for-Xcache is a xrootd plugin module that will identify multiple copies of a distributed file based on ATLAS RUCIO data management system. It allows xrootd to use one cache entry for all of them. For example, the following files are considered to be the same:
 
     /disney/rucio/scope/fa/6b/file
     root://bronco.stanford.edu//legoland/rucio/scope/fa/6b/file
