@@ -17,13 +17,14 @@ In the last case `/atlas/rucio/scope:file` which is a gLFN, the plugin will quer
 
 The plugin also allows and caches non-RUCIO files.
 
-## Compiling from the source code
+## Compile from the source code
 
 The source code has been tested to compile with Xrootd 4.6.0 and above (note that to run it one need Xrootd 4.7 and above). It is supported on RHEL6 and RHEL7 x86_64 platform or equivalent. 
 
-* Make sure xrootd-devel rpm (4.6.0 and above) is installed (refers to the [xrootd.org](http://www.xrootd.org/dload.html) web page).
+* Make sure xrootd-devel, xrootd-server-devel, xrootd-client-devel rpms (4.6.0 and above) are installed (refers to the [xrootd.org](http://www.xrootd.org/dload.html) web page).
+* install libcurl-devel rpm
 * Download the the source tar ball from github and expand it.
-* Type `make`. This will create the plugin `XrdOucName2NamePfn2RucioLfn.so`. 
+* Type `make`. This will create the plugin `XrdName2NameDCP4RUCIO.so`. 
 
 ## Build a rpm from source
 
