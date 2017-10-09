@@ -103,7 +103,9 @@ The following example `/etc/xrootd/xrootd-clustered.cfg` setup a simple xrootd p
 
     pss.namelib -lfncache -lfn2pfn /path/to/XrdName2NameDCP4RUCIO.so
 
-After creating the config file, user `root` can start the service with command:
+Before you can run anything, the uid that runs the xrootd process needs to have a valid X509 proxy with ATLAS VOMS attributes. By default this file is /tmp/x509up_u$`id -i`. Please supply this file and keep it updated.
+
+After creating the config file and the x509 proxy, user `root` can start the service with command:
 
 `service xrootd start`.
 
