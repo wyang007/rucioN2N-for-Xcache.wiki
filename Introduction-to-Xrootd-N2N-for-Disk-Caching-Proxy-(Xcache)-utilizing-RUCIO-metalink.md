@@ -78,8 +78,10 @@ The following example `/etc/xrootd/xrootd-clustered.cfg` setup a simple xrootd p
     all.adminpath /var/spool/xrootd
     all.pidpath /var/run/xrootd
 
+    # both /xrd and /xrdcache* should be owned by the user that runs xrootd.
     oss.localroot  /xrd/namespace
     oss.space meta /xrd/xrdcinfos
+    # /xrdcache1 is a mount point of disk space used as cache. So is /xrdcache2, etc. if you have more then one disks.
     oss.space data /xrdcache1
     oss.space data /xrdcache2
     oss.path /atlas/rucio r/w
