@@ -62,7 +62,7 @@ Please also add the following to `/etc/sysconfig/xrootd` so that xrootd will pro
 
     export XRD_LOCALMETALINKFILE=1
 
-If the X509 related setup are not in standard location, the one also need to defined unix environment `X509_CERT_DIR`, `X509_VOMS_DIR`, `X509_USER_PROXY` in `/etc/sysconfig/xrootd`.
+If the X509 related setup are not in standard locations, the one also need to define Unix environment `X509_CERT_DIR`, `X509_VOMS_DIR`, `X509_USER_PROXY` in `/etc/sysconfig/xrootd`.
 
 There is a Github wiki page with [an example of clustering Xcache with this N2N](https://github.com/wyang007/rucioN2N-for-Xcache/wiki/Example-Configuration-for-a-Cluster-running-rucioN2N-for-Xcache)
 
