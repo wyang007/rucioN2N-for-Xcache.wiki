@@ -17,15 +17,6 @@ In the last case `/atlas/rucio/scope:file` which is a gLFN, the plugin will quer
 
 The plugin also allows and caches non-RUCIO files.
 
-## Compile from the source code
-
-The source code has been tested to compile with Xrootd 4.6.0 and above (note that to run it one need Xrootd 4.7 and above). It is supported on RHEL6 and RHEL7 x86_64 platform or equivalent. 
-
-* Make sure xrootd-devel, xrootd-server-devel, xrootd-client-devel rpms (4.6.0 and above) are installed (refers to the [xrootd.org](http://www.xrootd.org/dload.html) web page).
-* Install libcurl-devel rpm
-* Download the the source tar ball from github and expand it.
-* Type `make`. This will create the plugin `XrdName2NameDCP4RUCIO.so`. 
-
 ## Build a rpm from source
 
 Refer to the above for requirement to build a rpm.
@@ -34,6 +25,18 @@ Download tar ball from release 1.0 and run command
     rpmbuild -tb rucioN2N-for-Xcache-1.0.tar.gz
 
 The built rpm can be found at `$HOME/rpmbuild/RPMS/x86_64/xrootd-rucioN2N-for-Xcache-*.rpm`. The `"debuginfo"` rpm is for debugging only.
+
+## Compile from the source code
+
+(if you don't want to use the above rpm method ...)
+
+The source code has been tested to compile with Xrootd 4.6.0 and above (note that to run it one need Xrootd 4.7 and above). It is supported on RHEL6 and RHEL7 x86_64 platform or equivalent. 
+
+* Make sure xrootd-devel, xrootd-server-devel, xrootd-client-devel rpms (4.6.0 and above) are installed (refers to the [xrootd.org](http://www.xrootd.org/dload.html) web page).
+* Install libcurl-devel rpm
+* Download the the source tar ball from github and expand it.
+* Type `make`. This will create the plugin `XrdName2NameDCP4RUCIO.so`. 
+
 
 ## A simple example of the Xrootd proxy cache
 
