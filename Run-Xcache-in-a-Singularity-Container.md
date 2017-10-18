@@ -3,8 +3,7 @@ xcache.singularity.def can be used to build a singularity image with Xcache insi
 
     sudo singularity build -w xcache.img xcache.singularity.def
 
-The -w will tell Singularity to build an ext3 based image, as opposed to the default, smaller and read-only squashfs based images. An ext3 image can also be used with Singularity 2.3 and run on RHEL6 platform. 
-The Singularity def file expects the following directories to be available
+The -w will tell Singularity to build an ext3 based image, as opposed to the default, smaller and read-only squashfs based images. An ext3 image can also be used with Singularity 2.3 and run on RHEL6 and CentOS 7 platform. The Singularity def file expects the following directories to be available
 
     /cvmfs/oasis.opensciencegrid.org/mis/osg-wn-client/current/el7-x86_64/etc/grid-security
     /cvmfs/oasis.opensciencegrid.org/mis/osg-wn-client/current/el7-x86_64/etc/vomsdir
