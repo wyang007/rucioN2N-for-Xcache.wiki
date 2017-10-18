@@ -19,6 +19,8 @@ For small sites, the dedicated file system can be a loop mounted file system ima
 
 **In some cases (and most ATLAS use cases), the user will need to provide and continuously update a X509 user proxy.** The container will search the default location /tmp/x509up_u$(id -u) for x509 user proxy.
 
+The above command will immediately return, leaving a xrootd process behind. Using `ps -ef` one can see the xrootd process (with `ppid=1`) but not the Singularity process. This is expected. To stop the xcache, type `pkill xrootd`.
+
 ## Bind mount options
 The container can utilize the following bind mounts:
 
