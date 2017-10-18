@@ -17,7 +17,7 @@ At minimum, one need to provide a dedicated file system that is fully writable b
 
 For small sites, the dedicated file system can be a loop mounted file system image.
 
-In some cases (and most ATLAS use cases), the user will need to provide and continuously update a X509 user proxy. The container will search the default location /tmp/x509up_u$(id -u).
+**In some cases (and most ATLAS use cases), the user will need to provide and continuously update a X509 user proxy.** The container will search the default location /tmp/x509up_u$(id -u) for x509 user proxy.
 
 ## Bind mount options
 The container can utilize the following bind mounts:
