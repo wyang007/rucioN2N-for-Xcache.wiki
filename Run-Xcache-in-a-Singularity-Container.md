@@ -1,4 +1,4 @@
-# Build a Singularity container image with Xcache built-in
+## Build a Singularity container image with Xcache built-in
 xcache.singularity.def can be used to build a singularity image with Xcache inside and preconfigured. For Singularity 2.4, the command is
 
     sudo singularity build -w xcache.img xcache.singularity.def
@@ -10,7 +10,7 @@ The -w will tell Singularity to build an ext3 based image, as opposed to the def
 
 They will be used to populate the `/etc/grid-security/certificates,vomsdir}` directories. If they are not available, then those directories will be left empty. 
 
-# Run the container
+## Run the container
 At minimum, one need to provide a dedicated file system that is fully writable by the user who run the container. The filesystem will be bind mounted to `/data`. The command is
 
      singularity run -B /my_filesystem:/data xcache.img
@@ -19,7 +19,7 @@ For small sites, the dedicated file system can be a loop mounted file system ima
 
 In some cases (and most ATLAS use cases), the user will need to provide and continuously update a X509 user proxy. The container will search the default location /tmp/x509up_u$(id -u).
 
-# Bind mount options
+## Bind mount options
 The container can utilize the following bind mounts:
 
 * In case your x509 user proxy isn't in the standard location (above), you can bin mount it to /var/run/x509up: e.g. -B /my_x509_user_proxy:/var/run/x509up.
