@@ -29,7 +29,7 @@ The container can utilize the following bind mounts:
 * `/etc/xrootd/xcache.cfg`: the container will automatically generated (and save) a configuration file to /tmp/xcache.cfg. The container will give a best guess about how much memory should be used by the cache, and the low and high water marks for disk space cleaning. You can modify it and bind mount your own configure file to /etc/xrootd/xcache.cfg.
 
 ## Start a cluster of Xcache
-Define unix environment variable XCACHE_RDR to the full DNS name of the redirector host. Do this on all machines: redirector and data servers. Then run the Singularity command (above) on all of them.
+Define unix environment variable XCACHE_RDR to the full DNS name of the redirector host (hostname -f). Do this on all machines: redirector and data servers. Then run the Singularity command (above) on all of them.
 
 Note: on redirector host, bind mount to /data is still needed, though only log files all appear there. There is no need to provide x509 user proxy certificate on the redirector host.
 
