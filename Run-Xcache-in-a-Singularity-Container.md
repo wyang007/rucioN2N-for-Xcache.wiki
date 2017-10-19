@@ -15,18 +15,22 @@ At minimum, one need to provide a dedicated file system that is fully writable b
 
      singularity run -B /my_filesystem:/data xcache.img
 
-For small sites, the dedicated file system can be a loop mounted file system image.
+With Singularity 2.3 and older, `-H ${HOME}:/mnt` may be needed. If you only have network filesystem available for cache, it maybe a good idea to create a dedicated file system via a loop mounted file system image.
 
-**In some cases (and most ATLAS use cases), the user will need to provide and continuously update a X509 user proxy.** The container will search the default location /tmp/x509up_u$(id -u) for x509 user proxy.
+**In some cases (and most ATLAS use cases), user will need to provide and continuously update a X509 user proxy certificate.** The container will search the default location /tmp/x509up_u$(id -u) for x509 proxy.
 
 The above command will immediately return, leaving a xrootd process behind. Using `ps -ef` one can see the xrootd process (with `ppid=1`) but not the Singularity process. This is expected. To stop the xcache, type `pkill xrootd`.
 
 ## Bind mount options
 The container can utilize the following bind mounts:
 
-* `/var/run/x509up`: In case your x509 user proxy isn't in the standard location (above), you can bin mount it to /var/run/x509up.
+* `/var/run/x509up`: In case your x509 user proxy certificate isn't in the standard location (above), you can bin mount it to /var/run/x509up.
 * `/etc/grid-security/{certificates, vomsdir}`: can be overwritten by bind mounts.
 * `/etc/xrootd/xcache.cfg`: the container will automatically generated (and save) a configuration file to /tmp/xcache.cfg. The container will give a best guess about how much memory should be used by the cache, and the low and high water marks for disk space cleaning. You can modify it and bind mount your own configure file to /etc/xrootd/xcache.cfg.
 
+# Start a cluster of Xcache
+Define unix environment variable XCACHE_RDR to the full DNS name of the redirector host. Do this on all machines: redirector and data servers. Then run the Singularity command (above) on all of them.
+
+Note: on redirector host, bind mount to /data is still needed, though only log files all appear there. There is no need to provide x509 user proxy certificate on the redirector host.
 
 
