@@ -33,6 +33,6 @@ The container can utilize the following bind mounts:
 ## Start a cluster of Xcache
 Define unix environment variable XCACHE_RDR to the full DNS name of the redirector host (hostname -f). Do this on all machines: redirector and data servers. Then run the Singularity command (above) on all of them.
 
-Note: on redirector host, bind mount to /data is still needed, though only log files all appear there. There is no need to provide x509 user proxy certificate on the redirector host.
+Note: on redirector host, bind mount to /data is still needed. Only log files will appear there so the space usage will be small. There is no need to provide x509 user proxy certificate on the redirector host.
 
 
