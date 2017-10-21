@@ -3,19 +3,21 @@ xcache.singularity.def can be used to build a Singularity image with Xcache insi
 
     sudo singularity build -w xcache.img xcache.singularity.def
 
-(for older versions of Singularity, the build commands maybe different but the recipe file will likely be the same). The -w tells Singularity to build an ext3 based image, as opposed to the default, smaller and read-only squashfs based images. An ext3 image can be used with Singularity 2.3 and run on RHEL6 and CentOS 7 platform. The Singularity recipe file expects the following directories to be available
+(for older versions of Singularity, the build commands maybe different but the recipe file will likely be the same). The -w tells Singularity to build an ext3 based image, as opposed to the default, smaller and read-only squashfs based images. An ext3 image can be used with Singularity 2.3 and run on both RHEL6/CentOS6 and 7 platform. 
+
+The Singularity recipe file expects the following directories to be available
 
     /cvmfs/oasis.opensciencegrid.org/mis/osg-wn-client/current/el7-x86_64/etc/grid-security
     /cvmfs/oasis.opensciencegrid.org/mis/osg-wn-client/current/el7-x86_64/etc/vomsdir
 
-They will be used to populate the `/etc/grid-security/certificates,vomsdir}` directories. If they are not available, then those directories will be left empty. 
+They will be used to populate the `/etc/grid-security/certificates,vomsdir}` directories. If they are not available, then those directories will be left empty. (This can be change in the recipe file - for example to use build host's /etc/grid-security directory).
 
 ## Run the container
 At minimum, one need to provide a dedicated file system that is fully writable by the user who run the container. The filesystem will be bind mounted to `/data`. The command is
 
      singularity run -B /my_filesystem:/data xcache.img
 
-With Singularity 2.3 and older, `-H ${HOME}:/mnt` may be needed. If you only have network filesystem available for cache, it maybe a good idea to create a dedicated file system via a loop mounted file system image.
+With Singularity 2.3 and older, `-H ${HOME}:/mnt` may be needed. If you only have network filesystem available for cache space, using a loop mounted file system image may give you better performance.
 
 **In some cases (and most ATLAS use cases), user will need to provide and continuously update a X509 user proxy certificate.** The container will search the default location /tmp/x509up_u$(id -u) for x509 proxy.
 
