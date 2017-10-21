@@ -21,7 +21,7 @@ With Singularity 2.3 and older, `-H ${HOME}:/mnt` may be needed. If you only hav
 
 **In some cases (and most ATLAS use cases), user will need to provide and continuously update a X509 user proxy certificate.** The container will search the default location /tmp/x509up_u$(id -u) for x509 proxy.
 
-The above command will immediately return, leaving a xrootd process behind. Using `ps -ef` one can see the xrootd process (with `ppid=1`) but not the Singularity process. This is expected. To stop the xcache, type `pkill xrootd`.
+The above command will immediately return, leaving a xrootd process behind. Using `ps -ef` one can see the `xrootd` process (with `ppid=1`) but not the Singularity process. This is expected. To stop the xcache, type `pkill xrootd`.
 
 ## Bind mount options
 The container can utilize the following bind mounts:
@@ -31,8 +31,9 @@ The container can utilize the following bind mounts:
 * `/etc/xrootd/xcache.cfg`: the container will automatically generated (and save) a configuration file to /tmp/xcache.cfg. The container will give a best guess about how much memory should be used by the cache, and the low and high water marks for disk space cleaning. You can modify it and then bind mount your own configure file to /etc/xrootd/xcache.cfg.
 
 ## Start a cluster of Xcache
-Define unix environment variable XCACHE_RDR to the full DNS name of the redirector host (hostname -f). Do this on all machines: redirector and data servers. Then run the Singularity command (above) on all of them.
+Just like regular xrootd, Xcache can be a cluster. To start the cluster, you need to define a unix environment variable XCACHE_RDR to the full DNS name of the redirector host (hostname -f). Do this on all machines: redirector and data servers. Then run the Singularity command (above) on all of them. This will start both `xrootd` and `cmsd` processes on all machines. To stop, type `pkill xrootd` and `pkill cmsd`.
 
 Note: on redirector host, bind mount to /data is still needed. Only log files will appear there so the space usage will be small. There is no need to provide x509 user proxy certificate on the redirector host.
+
 
 
