@@ -10,7 +10,7 @@ The Singularity recipe file expects the following directories to be available
     /cvmfs/oasis.opensciencegrid.org/mis/osg-wn-client/current/el7-x86_64/etc/grid-security
     /cvmfs/oasis.opensciencegrid.org/mis/osg-wn-client/current/el7-x86_64/etc/vomsdir
 
-They will be used to populate the `/etc/grid-security/certificates,vomsdir}` directories. If they are not available, then those directories will be left empty. (This can be change in the recipe file - for example to use build host's /etc/grid-security directory).
+They will be used to populate the `/etc/grid-security/certificates,vomsdir}` directories. If they are not available, then those directories will be left empty. (This can be change in the recipe file - for example to use build host's `/etc/grid-security` directory).
 
 ## Run the container
 At minimum, one need to provide a dedicated file system that is fully writable by the user who run the container. The filesystem will be bind mounted to `/data`. The command is
