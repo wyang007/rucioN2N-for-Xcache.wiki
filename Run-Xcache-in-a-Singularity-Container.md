@@ -26,9 +26,9 @@ The above command will immediately return, leaving a xrootd process behind. Usin
 ## Bind mount options
 The container can utilize the following bind mounts:
 
-* `/var/run/x509up`: In case your x509 user proxy certificate isn't in the standard location (above), you can bin mount it to /var/run/x509up.
+* `/var/run/x509up`: In case your x509 user proxy certificate isn't in the standard location (above), you can bind mount it to /var/run/x509up.
 * `/etc/grid-security/{certificates, vomsdir}`: can be overwritten by bind mounts.
-* `/etc/xrootd/xcache.cfg`: the container will automatically generated (and save) a configuration file to /tmp/xcache.cfg. The container will give a best guess about how much memory should be used by the cache, and the low and high water marks for disk space cleaning. You can modify it and bind mount your own configure file to /etc/xrootd/xcache.cfg.
+* `/etc/xrootd/xcache.cfg`: the container will automatically generated (and save) a configuration file to /tmp/xcache.cfg. The container will give a best guess about how much memory should be used by the cache, and the low and high water marks for disk space cleaning. You can modify it and then bind mount your own configure file to /etc/xrootd/xcache.cfg.
 
 ## Start a cluster of Xcache
 Define unix environment variable XCACHE_RDR to the full DNS name of the redirector host (hostname -f). Do this on all machines: redirector and data servers. Then run the Singularity command (above) on all of them.
