@@ -2,6 +2,4 @@
 
 [Example Configuration for a Cluster running rucioN2N for Xcache](https://github.com/wyang007/rucioN2N-for-Xcache/wiki/Example-Configuration-for-a-Cluster-running-rucioN2N-for-Xcache)
 
-Deploy Xcache via a Singularity Container
-
-(Home)
+[Deploy Xcache via a Singularity Container](https://github.com/wyang007/rucioN2N-for-Xcache/wiki/Deploy-Xcache-via-a-Singularity-Container)
