@@ -1,4 +1,4 @@
-[Introduction to Xcache (Xrootd N2N for Disk Caching Proxy) utilizing RUCIO metalink](https://github.com/wyang007/rucioN2N-for-Xcache/wiki/Introduction-to-Xrootd-N2N-for-Disk-Caching-Proxy-(Xcache)-utilizing-RUCIO-metalink)
+[Introduction to Xcache for RUCIO](https://github.com/wyang007/rucioN2N-for-Xcache/wiki/Introduction-to-Xrootd-N2N-for-Disk-Caching-Proxy-(Xcache)-utilizing-RUCIO-metalink)
 
 [Example Configuration for a Cluster of Xcache](https://github.com/wyang007/rucioN2N-for-Xcache/wiki/Example-Configuration-for-a-Cluster-running-rucioN2N-for-Xcache)
 
