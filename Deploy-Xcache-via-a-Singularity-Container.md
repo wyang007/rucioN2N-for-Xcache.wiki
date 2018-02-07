@@ -28,7 +28,7 @@ The container can utilize the following bind mounts:
 
 * `/var/run/x509up`: In case the data source requires GSI security, and the x509 user proxy certificate to be used by the container isn't in the standard location (above), you can bind mount it to /var/run/x509up. 
 * `/etc/grid-security/{certificates, vomsdir}`: can be overwritten by bind mounts.
-* `/etc/xrootd/xcache.cfg`: If you want use your own xrootd/xcache configuration file, you can bind mount it to /etc/xrootd/xcache.cfg. Otherwise the container will automatically generated (and use/save) a configuration file to /tmp/xcache.cfg. The container will give a best guess about how much memory should be used by the cache, and the low and high water marks for disk space cleaning.
+* `/etc/xrootd/xcache.cfg`: If you want use your own xrootd/xcache configuration file, you can bind mount it to /etc/xrootd/xcache.cfg. Otherwise the container will automatically generated (and use/save) a configuration file to /tmp/xcache.cfg. The container will give a best guess about how much memory should be used by the cache, and the low and high water marks for disk space cleaning. The automatically generated configuration file is a good starting point.
 
 ## Start a cluster of Xcache
 Just like regular xrootd, Xcache can be a cluster. To start the cluster, you need to define a unix environment variable XCACHE_RDR to the full DNS name of the redirector host (hostname -f). Do this on all machines: redirector and data servers. Then run the Singularity command (above) on all of them. This will start both `xrootd` and `cmsd` processes on all machines. To stop, type `pkill xrootd` and `pkill cmsd`.
