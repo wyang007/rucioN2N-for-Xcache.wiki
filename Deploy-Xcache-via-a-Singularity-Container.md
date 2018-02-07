@@ -19,9 +19,9 @@ At minimum, one need to provide a dedicated file system that is fully writable b
 
 With Singularity 2.3 and older, `-H ${HOME}:/mnt` may be needed. If you only have network filesystem available for cache space, using a loop mounted file system image may give you better performance.
 
-**In some cases (and most ATLAS use cases), the container needs a continuously updated X509 user proxy certificate (in order to fetch from data source).** The container will search the default location /tmp/x509up_u$(id -u) for x509 proxy.
-
 The above command will immediately return, leaving a xrootd process behind. Using `ps -ef` one can see the `xrootd` process (with `ppid=1`) but not the Singularity process. This is expected. To stop the xcache, type `pkill xrootd`.
+
+**In some cases (and most ATLAS use cases), the container needs a continuously updated X509 user proxy certificate (in order to fetch from data source).** The container will search the default location /tmp/x509up_u$(id -u) for x509 proxy.
 
 ## Bind mount options
 The container can utilize the following bind mounts:
