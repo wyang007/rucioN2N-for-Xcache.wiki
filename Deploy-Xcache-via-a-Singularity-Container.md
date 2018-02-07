@@ -5,7 +5,7 @@
 
 (for older versions of Singularity, the build commands maybe different but the recipe file will likely be the same). The -w tells Singularity to build an ext3 based image, as opposed to the default, smaller and read-only squashfs based images. An ext3 image can be used with Singularity 2.3 and run on both RHEL6/CentOS6 and 7 platform. 
 
-The Singularity recipe file expects the following directories to be available
+The Singularity recipe file checks the following directories
 
     /cvmfs/oasis.opensciencegrid.org/mis/osg-wn-client/current/el7-x86_64/etc/grid-security
     /cvmfs/oasis.opensciencegrid.org/mis/osg-wn-client/current/el7-x86_64/etc/vomsdir
@@ -26,9 +26,9 @@ The above command will immediately return, leaving a xrootd process behind. Usin
 ## Bind mount options
 The container can utilize the following bind mounts:
 
-* `/var/run/x509up`: In case your x509 user proxy certificate isn't in the standard location (above), you can bind mount it to /var/run/x509up.
+* `/var/run/x509up`: In case the data source requires GSI security, and the x509 user proxy certificate to be used by the container isn't in the standard location (above), you can bind mount it to /var/run/x509up. 
 * `/etc/grid-security/{certificates, vomsdir}`: can be overwritten by bind mounts.
-* `/etc/xrootd/xcache.cfg`: the container will automatically generated (and save) a configuration file to /tmp/xcache.cfg. The container will give a best guess about how much memory should be used by the cache, and the low and high water marks for disk space cleaning. You can modify it and then bind mount your own configure file to /etc/xrootd/xcache.cfg.
+* `/etc/xrootd/xcache.cfg`: If you want use your own xrootd/xcache configuration file, you can bind mount it to /etc/xrootd/xcache.cfg. Otherwise the container will automatically generated (and use/save) a configuration file to /tmp/xcache.cfg. The container will give a best guess about how much memory should be used by the cache, and the low and high water marks for disk space cleaning.
 
 ## Start a cluster of Xcache
 Just like regular xrootd, Xcache can be a cluster. To start the cluster, you need to define a unix environment variable XCACHE_RDR to the full DNS name of the redirector host (hostname -f). Do this on all machines: redirector and data servers. Then run the Singularity command (above) on all of them. This will start both `xrootd` and `cmsd` processes on all machines. To stop, type `pkill xrootd` and `pkill cmsd`.
