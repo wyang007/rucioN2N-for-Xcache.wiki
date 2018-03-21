@@ -17,6 +17,10 @@ In the last case `/atlas/rucio/scope:file` which is a gLFN, the plugin will quer
 
 The plugin also allows and caches non-RUCIO files.
 
+## Deploy Xcache and This plugin via Singularity
+
+[Xcache and the rucioN2N-for-Xcache plugin can be deployed via Singularity](https://github.com/wyang007/rucioN2N-for-Xcache/wiki/Deploy-Xcache-via-a-Singularity-Container). If you choose this method, you probably don't need to read the rest of this Wiki.
+
 ## Build a rpm from source
 
 Refer to the above for requirement to build a rpm.
