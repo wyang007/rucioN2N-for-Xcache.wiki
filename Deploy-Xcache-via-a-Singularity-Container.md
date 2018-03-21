@@ -21,7 +21,7 @@ With Singularity 2.3 and older, `-H ${HOME}:/mnt` may be needed. If you only hav
 
 The above command will immediately return, leaving a xrootd process running in background. Using `ps -ef` you can see the `xrootd` process (with `ppid=1`) but not the Singularity process. This is expected. To stop the xcache, type `pkill xrootd`.
 
-**In some cases (and most ATLAS use cases), the container needs a continuously updated X509 user proxy certificate (in order to fetch from data source).** The container will search the default location /tmp/x509up_u$(id -u) for x509 proxy.
+**In some cases (and most ATLAS use cases), the container needs a [continuously updated X509 user proxy certificate](https://github.com/wyang007/rucioN2N-for-Xcache/wiki/Continuously-Update-X509-User-Proxy-with-VOMS-Attributes) (in order to fetch from data source).** The container will search the default location /tmp/x509up_u$(id -u) for x509 proxy.
 
 ## Bind mount options
 The container can utilize the following bind mounts:
