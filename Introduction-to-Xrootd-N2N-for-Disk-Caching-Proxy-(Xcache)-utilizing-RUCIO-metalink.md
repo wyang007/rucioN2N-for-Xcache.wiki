@@ -1,6 +1,6 @@
 ## What can Xcache and rucioN2N-for-Xcache do for me?
 
-Xcache with rucioN2N-for-Xcache allows users to access RUCIO managed ATLAS via the following two URLs. Xcache will cache the accessed data.
+Xcache with rucioN2N-for-Xcache plugin allows users to access RUCIO managed ATLAS data via either one the following two URLs. Xcache will cache the accessed data (and rucioN2N-for-Xcache understands that they are the same file and share a single cache entry for it)
 
     root://xcache-host//atlas/rucio/scope:file
     root://xcache-host//root://somehost.cern.ch//path_to_atlassomedisk/rucio/scope/fa/6b/file
@@ -9,7 +9,7 @@ Here `scope` can be "user.me", "group.susy", "mc16_13TeV", "data15_13TeV", etc.
 
 ## Deploy Xcache and This plugin via Singularity
 
-[Xcache and the rucioN2N-for-Xcache plugin can be deployed via Singularity](https://github.com/wyang007/rucioN2N-for-Xcache/wiki/Deploy-Xcache-via-a-Singularity-Container). If you choose this method, you probably don't need to read the rest of this Wiki.
+[Xcache and the rucioN2N-for-Xcache plugin can be deployed via Singularity](https://github.com/wyang007/rucioN2N-for-Xcache/wiki/Deploy-Xcache-via-a-Singularity-Container). If you choose to deploy they way, you probably don't need to read the rest of this Wiki.
 
 ## What is this plugin
 
