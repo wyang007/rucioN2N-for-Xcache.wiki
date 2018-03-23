@@ -13,7 +13,7 @@ The Singularity build process checks the following directories
 They will be used to populate the `/etc/grid-security/certificates,vomsdir}` directories. If they are not available, then those directories will be left empty. (This can be change in the recipe file - for example to use build host's `/etc/grid-security` directory). If needed, bind mounts (below) can be used at container start up time to make the content of these two directories available to the container.
 
 ## Run the container
-At minimum, you need a dedicated file system that is fully writable by the user who run the container. The filesystem will be bind mounted to `/data`. The command is
+At minimum, you need a dedicated file system that is fully writable by the user who run the container. The filesystem should be bind mounted to `/data`. The command is
 
      singularity run -B /my_filesystem:/data xcache.img
 
