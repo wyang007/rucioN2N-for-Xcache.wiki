@@ -7,7 +7,7 @@ Xcache with rucioN2N-for-Xcache plugin allows users to access RUCIO managed ATLA
 
 For ATLAS, the RUCIO `scope` can be "user.me", "group.susy", "mc16_13TeV", "data15_13TeV", etc.
 
-## Deploy Xcache and This plugin via Singularity
+## Deploy Xcache and this plugin via Singularity
 
 [Xcache and the rucioN2N-for-Xcache plugin can be deployed via Singularity](https://github.com/wyang007/rucioN2N-for-Xcache/wiki/Deploy-Xcache-via-a-Singularity-Container). If you choose to deploy they way, you probably don't need to read the rest of this Wiki.
 
