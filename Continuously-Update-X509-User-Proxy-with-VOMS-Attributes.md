@@ -2,6 +2,8 @@ The following is a method to continuously provide a valid X509 user proxy certif
 
 ### Long lasting base X509 user proxy without VOMS attribute
 
+The first step is to create a long lasting X509 user proxy without VOMS attribute. You may need to do this once a year.
+
     baseproxy=$HOME/.globus/base.proxy
     grid-proxy-init -cert usercert.pem -key userkey.pem -out $baseproxy -valid 10000:00
 
@@ -9,7 +11,7 @@ You will likely need to type in the password for userkey.pem. This will create a
 
 ### Create a X509 user proxy with VOMS attribute:
 
-For example, to create an x509 user proxy with ATLAS VOMS attribute:
+To create an x509 user proxy with ATLAS VOMS attribute:
 
     voms-proxy-init -voms atlas:/atlas -cert $baseproxy -key $baseproxy -valid 96:00 -out /tmp/x509up_u`id -u`
 
