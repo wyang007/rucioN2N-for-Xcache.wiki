@@ -1,3 +1,5 @@
+**Update 2019-08-02**: add "pss.ccmlib ..." line to the config file for release 1.2 and above
+
 The following is an example configuration file for a Xcache cluster using rucioN2N-for-Xcache plugin:
 
     # note the hostname in "$(redirector)" should be FQAN, not short format (hostname -f)
@@ -31,7 +33,8 @@ The following is an example configuration file for a Xcache cluster using rucioN
         pss.cachelib /usr/lib64/libXrdFileCache.so
         pss.origin localfile:1094
         pss.config streams 16 
-        pss.namelib -lfncache -lfn2pfn /usr/lib64/XrdName2NameDCP4RUCIO.so 
+        pss.namelib -lfncache -lfn2pfn /usr/lib64/XrdName2NameDCP4RUCIO.so
+        pss.ccmlib /usr/lib64/XrdName2NameDCP4RUCIO.so
     
         pfc.ram 1g
         pfc.spaces data meta
