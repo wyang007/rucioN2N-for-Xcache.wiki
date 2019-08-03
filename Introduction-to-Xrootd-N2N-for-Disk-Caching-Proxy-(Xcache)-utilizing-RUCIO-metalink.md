@@ -1,3 +1,5 @@
+## Update 2019-08-02: add "pss.ccmlib ..." line to the config file for release 1.2 and above
+
 ## What can Xcache and rucioN2N-for-Xcache do for me?
 
 Xcache with rucioN2N-for-Xcache plugin allows users to access RUCIO managed ATLAS data via either one the following two URLs. Xcache will cache the accessed data.
@@ -124,6 +126,7 @@ The following example `/etc/xrootd/xrootd-clustered.cfg` setup a simple xrootd p
     pss.trace debug
 
     pss.namelib -lfncache -lfn2pfn /usr/lib64/XrdName2NameDCP4RUCIO.so
+    pss.ccmlib /usr/lib64/XrdName2NameDCP4RUCIO.so
 
 Before you can run anything, the uid that runs the xrootd process needs to have a valid X509 proxy with ATLAS VOMS attributes. By default this file is /tmp/x509up_u$`id -i`. Please supply this file and keep it updated.
 
