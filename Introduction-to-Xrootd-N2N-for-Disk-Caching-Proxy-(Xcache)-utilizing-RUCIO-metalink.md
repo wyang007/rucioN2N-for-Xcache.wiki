@@ -1,4 +1,4 @@
-## Update 2019-08-02: add "pss.ccmlib ..." line to the config file for release 1.2 and above
+**Update 2019-08-02**: add "pss.ccmlib ..." line to the config file for release 1.2 and above
 
 ## What can Xcache and rucioN2N-for-Xcache do for me?
 
