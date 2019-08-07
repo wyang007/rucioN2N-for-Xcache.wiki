@@ -82,12 +82,12 @@ On RHEL6 x86_64 platform, add the following in `/etc/sysconfig/xrootd`
 
 On CentOS7 x86_64 platform, add the following in `/etc/systemd/system/multi-user.target.requires/xrootd@default.service` (assuming @default instance is used), and then run `systemctl daemon-reload`
 
-[Service]
-Environment=LD_PRELOAD=/usr/lib64/libtcmalloc.so
-Environment=TCMALLOC_RELEASE_RATE=10
-Environment=XRD_METALINKPROCESSING=1
-Environment=XRD_LOCALMETALINKFILE=1
-Environment=XRD_STREAMERRORWINDOW=0
+    [Service]
+    Environment=LD_PRELOAD=/usr/lib64/libtcmalloc.so
+    Environment=TCMALLOC_RELEASE_RATE=10
+    Environment=XRD_METALINKPROCESSING=1
+    Environment=XRD_LOCALMETALINKFILE=1
+    Environment=XRD_STREAMERRORWINDOW=0
 
 If the x509 related setup are not in standard locations, then one also need to define Unix environment `X509_CERT_DIR`, `X509_VOMS_DIR`, `X509_USER_PROXY` in `/etc/sysconfig/xrootd` or `xrootd@default.service`.
 
