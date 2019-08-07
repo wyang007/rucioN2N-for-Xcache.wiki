@@ -47,9 +47,9 @@ The built rpm can be found at `$HOME/rpmbuild/RPMS/x86_64/xrootd-rucioN2N-for-Xc
 
 (if you don't want to use the above rpm method ...)
 
-The source code has been tested to compile with Xrootd 4.6.0 and above (note that to run it one need Xrootd 4.7 and above). It is supported on RHEL6 and RHEL7 x86_64 platform or equivalent. 
+The source code has been tested to compile with Xrootd 4.10.0 and above. It is supported on RHEL6 and CentOS7 x86_64 platform or equivalent. 
 
-* Make sure xrootd-devel, xrootd-server-devel, xrootd-client-devel rpms (4.6.0 and above) are installed (refers to the [xrootd.org](http://www.xrootd.org/dload.html) web page).
+* Make sure xrootd-devel, xrootd-server-devel, xrootd-client-devel rpms (4.10.0 and above) are installed (refers to the [xrootd.org](http://www.xrootd.org/dload.html) web page).
 * Install libcurl-devel rpm
 * Download the the source tar ball from github and expand it.
 * Type `make`. This will create the plugin `XrdName2NameDCP4RUCIO.so`. 
@@ -59,7 +59,7 @@ The source code has been tested to compile with Xrootd 4.6.0 and above (note tha
 
 ### Pre-requisites
 
-This plugin depends on features available in Xrootd release 4.7 and above.
+This plugin depends on features available in Xrootd release 4.10 and above.
 
 To run a Xrootd proxy cache, choose a decent machine with adequate CPU, memory, network, and local disks for your need (network and local disks, especially the disk IOPS are the main things to consider). Make the above plugin .so available on the machine. Then install the following rpms:
 
@@ -70,16 +70,26 @@ To run a Xrootd proxy cache, choose a decent machine with adequate CPU, memory, 
 `libssl`
 `libcurl`
 
-The proxy cache will likely work much better with TCMalloc. On RHEL6 x86_64 platform, after installing TCMalloc, one can enable Xrootd to use TCMalloc by setting the following in `/etc/sysconfig/xrootd`
+The proxy cache will likely work much better with TCMalloc (RHEL6 rpms: `gperftools-devel` and `gperftools-libs`; CentOS7 meta rpms: `gpreftools`). 
+
+On RHEL6 x86_64 platform, add the following in `/etc/sysconfig/xrootd`
 
     export LD_PRELOAD=/path/to/libtcmalloc.so
     export TCMALLOC_RELEASE_RATE=10
-
-Please also add the following to `/etc/sysconfig/xrootd` so that xrootd will process metalink files.
-
+    export XRD_METALINKPROCESSING=1
     export XRD_LOCALMETALINKFILE=1
+    export XRD_STREAMERRORWINDOW=0
 
-If the x509 related setup are not in standard locations, then one also need to define Unix environment `X509_CERT_DIR`, `X509_VOMS_DIR`, `X509_USER_PROXY` in `/etc/sysconfig/xrootd`.
+On CentOS7 x86_64 platform, add the following in `/etc/systemd/system/multi-user.target.requires/xrootd@default.service` (assuming @default instance is used), and then run `systemctl daemon-reload`
+
+[Service]
+Environment=LD_PRELOAD=/usr/lib64/libtcmalloc.so
+Environment=TCMALLOC_RELEASE_RATE=10
+Environment=XRD_METALINKPROCESSING=1
+Environment=XRD_LOCALMETALINKFILE=1
+Environment=XRD_STREAMERRORWINDOW=0
+
+If the x509 related setup are not in standard locations, then one also need to define Unix environment `X509_CERT_DIR`, `X509_VOMS_DIR`, `X509_USER_PROXY` in `/etc/sysconfig/xrootd` or `xrootd@default.service`.
 
 There is a Github wiki page with [an example of clustering Xcache with this N2N](https://github.com/wyang007/rucioN2N-for-Xcache/wiki/Example-Configuration-for-a-Cluster-running-rucioN2N-for-Xcache)
 
